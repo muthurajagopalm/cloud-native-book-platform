@@ -2,6 +2,7 @@ package handler
 
 import (
 	"net/http"
+	"os"
 	"strconv"
 
 	"github.com/gin-gonic/gin"
@@ -116,5 +117,8 @@ func (h *BookHandler) DeleteBook(c *gin.Context) {
 }
 
 func Health(c *gin.Context) {
-	c.JSON(200, gin.H{"status": "UP"})
+	c.JSON(http.StatusOK, gin.H{
+		"status":   "UP",
+		"hostname": os.Getenv("HOSTNAME"),
+	})
 }

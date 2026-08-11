@@ -1,0 +1,17 @@
+# Environment / secrets
+.env
+
+# Compiled binaries
+book-api
+
+# Go build output
+*.exe
+*.test
+*.out
+
+# IDE / editor
+.vscode/
+.idea/
+
+# OS files
+.DS_Store
