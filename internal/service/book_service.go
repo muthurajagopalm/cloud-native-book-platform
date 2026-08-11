@@ -4,14 +4,21 @@ import (
 	"errors"
 
 	"github.com/muthu/cloud-native-book-platform/internal/model"
-	"github.com/muthu/cloud-native-book-platform/internal/repository"
 )
 
-type BookService struct {
-	repo *repository.BookRepository
+type BookRepository interface {
+	Create(book *model.Book) error
+	GetAll() ([]model.Book, error)
+	GetByID(id uint) (*model.Book, error)
+	Update(book *model.Book) error
+	Delete(id uint) error
 }
 
-func NewBookRepository(repo *repository.BookRepository) *BookService {
+type BookService struct {
+	repo BookRepository
+}
+
+func NewBookRepository(repo BookRepository) *BookService {
 	return &BookService{
 		repo: repo,
 	}

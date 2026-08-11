@@ -8,8 +8,10 @@ import (
 	"github.com/muthu/cloud-native-book-platform/internal/config"
 	"github.com/muthu/cloud-native-book-platform/internal/database"
 	"github.com/muthu/cloud-native-book-platform/internal/handler"
+	"github.com/muthu/cloud-native-book-platform/internal/metrics"
 	"github.com/muthu/cloud-native-book-platform/internal/repository"
 	"github.com/muthu/cloud-native-book-platform/internal/service"
+	"github.com/prometheus/client_golang/prometheus/promhttp"
 )
 
 func main() {
@@ -36,6 +38,8 @@ func main() {
 	bookHandler := handler.NewBookHandler(bookService)
 
 	router := gin.Default()
+	metrics.Register()
+	router.Use(metrics.Middleware())
 
 	router.POST("/books", bookHandler.CreateBook)
 	router.GET("/books", bookHandler.GetAllBooks)
@@ -43,6 +47,7 @@ func main() {
 	router.PUT("/books/:id", bookHandler.UpdateBook)
 	router.DELETE("/books/:id", bookHandler.DeleteBook)
 	router.GET("/health", handler.Health)
+	router.GET("/metrics", gin.WrapH(promhttp.Handler()))
 
 	log.Println("Server started on port 8080")
 
